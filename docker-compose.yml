@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  # Называем сервис "db" (database)
+  db:
+    image: postgres:15          # Скачай официальный образ Postgres версии 15
+    restart: always             # Если упадет — перезагрузи
+    ports:
+      - "5432:5432"             # Пробрось порт 5432 наружу
+    environment:
+      POSTGRES_USER: postgres   # Логин
+      POSTGRES_PASSWORD: 12345  # Пароль
+      POSTGRES_DB: mydb         # Имя базы
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Сохраняй данные, даже если удалим контейнер
+
+volumes:
+  postgres_data:
